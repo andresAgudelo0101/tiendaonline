@@ -7,7 +7,10 @@ function App() {
   return (
     <main>
       <section id="inicio" className="inicio">
-        <h1>La Guaca Tech</h1>
+        <h1 className="nombre-tienda">
+          <img src="/logo.jpg" alt="Logo de La Guaca Tech" />
+          <span>Multiverso online</span>
+        </h1>
       </section>
 
       <nav className="menu">
@@ -35,8 +38,8 @@ function App() {
       <section id="nosotros" className="seccion informacion">
         <h2>Quiénes somos</h2>
         <p>
-          Somos La Guaca Tech, un espacio pensado para compartir café,
-          buena conversación y tecnología.
+          Somos multiverso online todo lo que quieras lo puedes encontar rapido y facil
+          en multiverso online.
         </p>
       </section>
 
