@@ -1,0 +1,105 @@
+{
+
+  "data": [
+    {
+      "id": 1,
+      "nombre": "Tinto",
+      "descripcion": "Café negro fuerte y aromático.",
+      "precio": 1000,
+      "categoria": "Bebidas-calientes",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/14GPOvb8Ez0ZexwXdZOmkLUCqYtkoF0fg"
+    },
+    {
+      "id": 2,
+      "nombre": "Perico",
+      "descripcion": "Café tradicional con leche caliente",
+      "precio": 1500,
+      "categoria": "Bebidas-calientes",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1NxyQ1rtRY-iYkBFn3NYpkauIqY2yODIl"
+    },
+    {
+      "id": 3,
+      "nombre": "Capuchino",
+      "descripcion": "Café espresso con leche vaporizada y espuma de leche.",
+      "precio": 7000,
+      "categoria": "Bebidas-calientes",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1ffbqeuVmxa-L9gTlRemEGD-ASfmZletb"
+    },
+      {
+      "id": 4,
+      "nombre": "Capuchino con licor",
+      "descripcion": "Café espresso con leche vaporizada y espuma de leche y ligero toque le licor.",
+      "precio": 10000,
+      "categoria": "Bebidas-calientes",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1ffbqeuVmxa-L9gTlRemEGD-ASfmZletb"
+    },
+    {
+      "id": 5,
+      "nombre": "Latte",
+      "descripcion": "Espresso con una generosa cantidad de leche",
+      "precio": 8000,
+      "categoria": "Bebidas-calientes",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1tMsUC6-3H-XSnwevCjo1fBgrvNX_pIxa"
+    },
+    {
+      "id": 6,
+      "nombre": "Mocachino",
+      "descripcion": "Espresso leche al vapor y sirope de chocolate",
+      "precio": 9000,
+      "categoria": "Bebidas-calientes",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1n86WpywMmJbYS75S8kgNMnBmsZjCCTJu"
+    },
+    {
+      "id": 7,
+      "nombre": "Americano",
+      "descripcion": "Espresso intenso diluido en agua caliente",
+      "precio": 4000,
+      "categoria": "Bebidas-calientes",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1lNN0H8dQdShmrGINhizu8NkeMRNiPBAA"
+    }
+    ,
+    {
+      "id": 8,
+      "nombre": "Frappe ",
+      "descripcion": "Mezcla de hielo, café y leche endulzada con sirope de chocolate ",
+      "precio": 11000,
+      "categoria": "Bebidas-frias",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1wfw7mQlkEkOlt40jbheD5KQCjLVaG9tG"
+    },
+     {
+      "id": 9,
+      "nombre": "Latte ",
+      "descripcion": "Expresso sobre hielo y leche endulzado con sirope de chocolate",
+      "precio": 10000,
+      "categoria": "Bebidas-frias",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1u2rmQSGCZ-kradQ7B3udcWJMvQujaDNL"
+    },
+     {
+      "id": 10,
+      "nombre": "Orange Coffe ",
+      "descripcion": "Expresso sobre hielo y jugo de naranja",
+      "precio": 7000,
+      "categoria": "Bebidas-frias",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1PFf-C_1gsCos8VAfTCQloW0BD8cv2YsW"
+    }, 
+    {
+      "id": 11,
+      "nombre": "Affogato",
+      "descripcion": "Helado con expresso y salsa de chocolate",
+      "precio": 12000,
+      "categoria": "Bebidas-frias",
+      "disponible": true,
+      "imagen": "https://lh3.googleusercontent.com/d/1qxw3L9bpVnysfhvFRAuRvsAGcIPWkzVs"
+    }
+  ]
+}
