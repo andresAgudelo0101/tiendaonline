@@ -3,103 +3,39 @@
   "data": [
     {
       "id": 1,
-      "nombre": "yujjh",
-      "descripcion": "Café negro fuerte y aromático.",
-      "precio": 1000,
-      "categoria": "Bebidas-calientes",
+      "nombre": "Gears of war judgment",
+      "descripcion": "juego de xbox 360 en perfecto estado",
+      "precio": 60000,
+      "categoria": "videojuegos",
       "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/14GPOvb8Ez0ZexwXdZOmkLUCqYtkoF0fg"
+      "imagenes": ["https://i.postimg.cc/xd8STCYZ/juego360.png","https://i.postimg.cc/6QqN53wS/juego3602.png"]
     },
     {
       "id": 2,
-      "nombre": "Perico",
-      "descripcion": "Café tradicional con leche caliente",
-      "precio": 1500,
-      "categoria": "Bebidas-calientes",
+      "nombre": "call of duty black ops 3",
+      "descripcion": "juego para playstation 3 en perfecto estado",
+      "precio": 70000,
+      "categoria": "videojuegos",
       "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1NxyQ1rtRY-iYkBFn3NYpkauIqY2yODIl"
-    },
-    {
+      "imagenes": ["https://i.postimg.cc/BvbGQ6sR/juegops3bo3.png","https://i.postimg.cc/vmTdHBMp/juegops3bo3abierto.png"]
+    },{
       "id": 3,
-      "nombre": "Capuchino",
-      "descripcion": "Café espresso con leche vaporizada y espuma de leche.",
-      "precio": 7000,
-      "categoria": "Bebidas-calientes",
+      "nombre": "libro el jugador",
+      "descripcion": "Autor: Fiodor Dostoievski, Editorial: Alianza Editorial, Año de publicación: 2019, Idioma: Español, ISBN: 9788420679493",
+      "precio": 20000,
+      "categoria": "libros",
       "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1ffbqeuVmxa-L9gTlRemEGD-ASfmZletb"
-    },
-      {
+      "imagenes": ["https://i.postimg.cc/6QPx7Xp5/librodostoyeski.png"]
+    }
+    ,{
       "id": 4,
-      "nombre": "Capuchino con licor",
-      "descripcion": "Café espresso con leche vaporizada y espuma de leche y ligero toque le licor.",
-      "precio": 10000,
-      "categoria": "Bebidas-calientes",
+      "nombre": "Play station 1",
+      "descripcion": "Consola Play Station 1 slim en perfecto estado, incluye 1 control y 4 juegos",
+      "precio": 200000,
+      "categoria": "videojuegos",
       "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1ffbqeuVmxa-L9gTlRemEGD-ASfmZletb"
-    },
-    {
-      "id": 5,
-      "nombre": "Latte",
-      "descripcion": "Espresso con una generosa cantidad de leche",
-      "precio": 8000,
-      "categoria": "Bebidas-calientes",
-      "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1tMsUC6-3H-XSnwevCjo1fBgrvNX_pIxa"
-    },
-    {
-      "id": 6,
-      "nombre": "Mocachino",
-      "descripcion": "Espresso leche al vapor y sirope de chocolate",
-      "precio": 9000,
-      "categoria": "Bebidas-calientes",
-      "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1n86WpywMmJbYS75S8kgNMnBmsZjCCTJu"
-    },
-    {
-      "id": 7,
-      "nombre": "Americano",
-      "descripcion": "Espresso intenso diluido en agua caliente",
-      "precio": 4000,
-      "categoria": "Bebidas-calientes",
-      "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1lNN0H8dQdShmrGINhizu8NkeMRNiPBAA"
+      "imagenes": ["https://i.postimg.cc/jj1YWbSL/ps1.png","https://i.postimg.cc/fbPQ3NRM/juegosps1.png"]
     }
-    ,
-    {
-      "id": 8,
-      "nombre": "Frappe ",
-      "descripcion": "Mezcla de hielo, café y leche endulzada con sirope de chocolate ",
-      "precio": 11000,
-      "categoria": "Bebidas-frias",
-      "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1wfw7mQlkEkOlt40jbheD5KQCjLVaG9tG"
-    },
-     {
-      "id": 9,
-      "nombre": "Latte ",
-      "descripcion": "Expresso sobre hielo y leche endulzado con sirope de chocolate",
-      "precio": 10000,
-      "categoria": "Bebidas-frias",
-      "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1u2rmQSGCZ-kradQ7B3udcWJMvQujaDNL"
-    },
-     {
-      "id": 10,
-      "nombre": "Orange Coffe ",
-      "descripcion": "Expresso sobre hielo y jugo de naranja",
-      "precio": 7000,
-      "categoria": "Bebidas-frias",
-      "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1PFf-C_1gsCos8VAfTCQloW0BD8cv2YsW"
-    }, 
-    {
-      "id": 11,
-      "nombre": "Affogato",
-      "descripcion": "Helado con expresso y salsa de chocolate",
-      "precio": 12000,
-      "categoria": "Bebidas-frias",
-      "disponible": true,
-      "imagen": "https://lh3.googleusercontent.com/d/1qxw3L9bpVnysfhvFRAuRvsAGcIPWkzVs"
-    }
+    
   ]
 }
