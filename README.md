@@ -31,5 +31,7 @@ npm run preview
 
 ## Contenido
 
-Los productos y sus datos se mantienen en `src/data.json`. Las imágenes del menú
-se cargan desde enlaces externos.
+Los productos se cargan desde el archivo
+[data-multiverso-online](https://github.com/andresAgudelo0101/retro-cafe-data-products/blob/main/data-multiverso-online)
+del repositorio de datos. Las imágenes de los productos se cargan desde enlaces
+externos.

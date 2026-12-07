@@ -6,7 +6,7 @@ function TarjetaProducto({ producto, abrirProducto }) {
       onClick={() => abrirProducto(producto)}
       aria-label={`Ver detalles de ${producto.nombre}`}
     >
-      <img src={producto.imagenes?.[0]} alt="" />
+      <img src={producto.imagenes?.[0]} alt={producto.nombre} />
       <h2>{producto.nombre}</h2>
       <strong>${producto.precio.toLocaleString('es-CO')}</strong>
     </button>

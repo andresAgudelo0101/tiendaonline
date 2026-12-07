@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 const crearEnlaceCompra = (producto) => {
   const mensaje = [
@@ -12,6 +12,7 @@ const crearEnlaceCompra = (producto) => {
 
 function DetalleProducto({ producto }) {
   const [indiceImagen, setIndiceImagen] = useState(0)
+  const dialogoImagen = useRef(null)
   const imagenes = producto.imagenes ?? []
 
   const cambiarImagen = (direccion) => {
@@ -30,6 +31,60 @@ function DetalleProducto({ producto }) {
               src={imagenes[indiceImagen]}
               alt={`${producto.nombre} - imagen ${indiceImagen + 1}`}
             />
+            <button
+              className="detalle-ampliar"
+              type="button"
+              onClick={() => dialogoImagen.current?.showModal()}
+            >
+              Ampliar imagen
+            </button>
+            <dialog
+              className="detalle-modal"
+              ref={dialogoImagen}
+              aria-label={`Imagen ampliada de ${producto.nombre}`}
+              onClick={(evento) => {
+                if (evento.target === evento.currentTarget) {
+                  evento.currentTarget.close()
+                }
+              }}
+            >
+              <button
+                className="detalle-modal-cerrar"
+                type="button"
+                aria-label="Cerrar imagen ampliada"
+                onClick={() => dialogoImagen.current?.close()}
+              >
+                ×
+              </button>
+              <img
+                className="detalle-imagen-ampliada"
+                src={imagenes[indiceImagen]}
+                alt={`${producto.nombre} - imagen ${indiceImagen + 1}`}
+              />
+              {imagenes.length > 1 && (
+                <>
+                  <button
+                    className="slider-flecha slider-anterior"
+                    type="button"
+                    aria-label="Ver imagen anterior"
+                    onClick={() => cambiarImagen(-1)}
+                  >
+                    <span aria-hidden="true" />
+                  </button>
+                  <button
+                    className="slider-flecha slider-siguiente"
+                    type="button"
+                    aria-label="Ver imagen siguiente"
+                    onClick={() => cambiarImagen(1)}
+                  >
+                    <span aria-hidden="true" />
+                  </button>
+                  <span className="slider-contador" aria-live="polite">
+                    {indiceImagen + 1} / {imagenes.length}
+                  </span>
+                </>
+              )}
+            </dialog>
             {imagenes.length > 1 && (
               <>
                 <button
@@ -38,7 +93,7 @@ function DetalleProducto({ producto }) {
                   aria-label="Ver imagen anterior"
                   onClick={() => cambiarImagen(-1)}
                 >
-                  ‹
+                  <span aria-hidden="true" />
                 </button>
                 <button
                   className="slider-flecha slider-siguiente"
@@ -46,7 +101,7 @@ function DetalleProducto({ producto }) {
                   aria-label="Ver imagen siguiente"
                   onClick={() => cambiarImagen(1)}
                 >
-                  ›
+                  <span aria-hidden="true" />
                 </button>
                 <span className="slider-contador" aria-live="polite">
                   {indiceImagen + 1} / {imagenes.length}
