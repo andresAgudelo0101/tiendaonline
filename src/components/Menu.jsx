@@ -18,14 +18,14 @@ function Menu({ productoSeleccionado, seleccionarPagina, volverAProductos }) {
                 ← Volver
               </button>
               <a href="#inicio" onClick={() => seleccionarPagina('inicio')}>Inicio</a>
-              <a href="#productos" onClick={() => seleccionarPagina('inicio')}>Productos</a>
+              <a href="#productos" onClick={() => seleccionarPagina('productos')}>Productos</a>
               <a href="#nosotros" onClick={() => seleccionarPagina('nosotros')}>Quiénes somos</a>
               <a href="#contacto" onClick={() => seleccionarPagina('contacto')}>Contacto</a>
             </>
           ) : (
             <>
               <a href="#inicio" onClick={() => seleccionarPagina('inicio')}>Inicio</a>
-              <a href="#productos" onClick={() => seleccionarPagina('inicio')}>Productos</a>
+              <a href="#productos" onClick={() => seleccionarPagina('productos')}>Productos</a>
               <a href="#nosotros" onClick={() => seleccionarPagina('nosotros')}>Quiénes somos</a>
               <a href="#contacto" onClick={() => seleccionarPagina('contacto')}>Contacto</a>
             </>

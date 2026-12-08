@@ -11,8 +11,40 @@ import { crearNombreCategoria, crearSlugCategoria } from './utils/categorias'
 
 const URL_DATOS_PRODUCTOS = 'https://raw.githubusercontent.com/andresAgudelo0101/retro-cafe-data-products/main/data-multiverso-online'
 
+function seleccionarProductosDestacados(productos) {
+  const productosPorCategoria = new Map()
+
+  productos.forEach((producto) => {
+    if (producto.disponible === false) {
+      return
+    }
+
+    const slug = crearSlugCategoria(producto.categoria)
+
+    if (!slug) {
+      return
+    }
+
+    const productosCategoria = productosPorCategoria.get(slug) ?? []
+    productosCategoria.push(producto)
+    productosPorCategoria.set(slug, productosCategoria)
+  })
+
+  return [...productosPorCategoria.values()].flatMap((productosCategoria) => {
+    for (let indice = productosCategoria.length - 1; indice > 0; indice -= 1) {
+      const indiceAleatorio = Math.floor(Math.random() * (indice + 1))
+      const producto = productosCategoria[indice]
+      productosCategoria[indice] = productosCategoria[indiceAleatorio]
+      productosCategoria[indiceAleatorio] = producto
+    }
+
+    return productosCategoria.slice(0, 2)
+  })
+}
+
 function App() {
   const [productos, setProductos] = useState([])
+  const [productosDestacados, setProductosDestacados] = useState([])
   const [estadoCarga, setEstadoCarga] = useState('loading')
   const [intentoCarga, setIntentoCarga] = useState(0)
   const [productoSeleccionado, setProductoSeleccionado] = useState(null)
@@ -41,6 +73,7 @@ function App() {
         }
 
         setProductos(productosJson.data)
+        setProductosDestacados(seleccionarProductosDestacados(productosJson.data))
         setEstadoCarga('success')
       } catch (error) {
         if (error.name !== 'AbortError') {
@@ -70,8 +103,6 @@ function App() {
       nombre: crearNombreCategoria(producto.categoria),
     }
   })
-  const productosDestacados = productosDisponibles.slice(0, 4)
-
   const abrirProducto = (producto) => {
     setProductoSeleccionado(producto)
   }
@@ -87,7 +118,7 @@ function App() {
 
   const seleccionarCategoriaInicio = (categoria) => {
     setCategoriaSeleccionada(categoria)
-    document.querySelector('#productos')?.scrollIntoView({ behavior: 'smooth' })
+    setPaginaActual('productos')
   }
 
   return (
@@ -113,22 +144,22 @@ function App() {
         <Nosotros />
       ) : paginaActual === 'contacto' ? (
         <Contacto />
+      ) : paginaActual === 'productos' ? (
+        <Catalogo
+          categorias={categorias}
+          productosDisponibles={productosDisponibles}
+          categoriaSeleccionada={categoriaSeleccionada}
+          setCategoriaSeleccionada={setCategoriaSeleccionada}
+          abrirProducto={abrirProducto}
+        />
       ) : (
-        <>
-          <Inicio
-            categorias={categorias}
-            productosDestacados={productosDestacados}
-            seleccionarCategoria={seleccionarCategoriaInicio}
-            abrirProducto={abrirProducto}
-          />
-          <Catalogo
-            categorias={categorias}
-            productosDisponibles={productosDisponibles}
-            categoriaSeleccionada={categoriaSeleccionada}
-            setCategoriaSeleccionada={setCategoriaSeleccionada}
-            abrirProducto={abrirProducto}
-          />
-        </>
+        <Inicio
+          categorias={categorias}
+          productosDestacados={productosDestacados}
+          seleccionarCategoria={seleccionarCategoriaInicio}
+          verCatalogo={() => setPaginaActual('productos')}
+          abrirProducto={abrirProducto}
+        />
       )}
 
       <Footer />

@@ -1,6 +1,12 @@
 import TarjetaProducto from './TarjetaProducto'
 
-function Inicio({ categorias, productosDestacados, seleccionarCategoria, abrirProducto }) {
+function Inicio({
+  categorias,
+  productosDestacados,
+  seleccionarCategoria,
+  verCatalogo,
+  abrirProducto,
+}) {
   return (
     <section id="inicio" className="inicio">
       <div className="categorias-destacadas" aria-label="Categorías destacadas">
@@ -27,6 +33,9 @@ function Inicio({ categorias, productosDestacados, seleccionarCategoria, abrirPr
               />
             ))}
           </div>
+          <button className="boton-catalogo" type="button" onClick={verCatalogo}>
+            Ver todos los productos
+          </button>
         </div>
       )}
     </section>
