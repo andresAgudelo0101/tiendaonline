@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import Menu from './components/Menu'
 import Inicio from './components/Inicio'
@@ -50,6 +50,8 @@ function App() {
   const [productoSeleccionado, setProductoSeleccionado] = useState(null)
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('todos')
   const [paginaActual, setPaginaActual] = useState('inicio')
+  const [categoriaCargando, setCategoriaCargando] = useState(false)
+  const temporizadorCategoria = useRef(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -117,9 +119,35 @@ function App() {
   }
 
   const seleccionarCategoriaInicio = (categoria) => {
-    setCategoriaSeleccionada(categoria)
-    setPaginaActual('productos')
+    if (temporizadorCategoria.current) {
+      window.clearTimeout(temporizadorCategoria.current)
+    }
+
+    setCategoriaCargando(true)
+    temporizadorCategoria.current = window.setTimeout(() => {
+      setCategoriaSeleccionada(categoria)
+      setPaginaActual('productos')
+      setCategoriaCargando(false)
+    }, 900)
   }
+
+  const seleccionarCategoriaCatalogo = (categoria) => {
+    if (temporizadorCategoria.current) {
+      window.clearTimeout(temporizadorCategoria.current)
+    }
+
+    setCategoriaCargando(true)
+    temporizadorCategoria.current = window.setTimeout(() => {
+      setCategoriaSeleccionada(categoria)
+      setCategoriaCargando(false)
+    }, 750)
+  }
+
+  useEffect(() => () => {
+    if (temporizadorCategoria.current) {
+      window.clearTimeout(temporizadorCategoria.current)
+    }
+  }, [])
 
   return (
     <main>
@@ -130,13 +158,31 @@ function App() {
       />
 
       {estadoCarga === 'loading' ? (
-        <p className="estado-productos" role="status">Cargando productos...</p>
+        <section className="estado-carga" role="status" aria-live="polite">
+          <div className="carga-sistema" aria-hidden="true">
+            <span className="carga-sol" />
+            <span className="carga-orbita carga-orbita-uno"><i /></span>
+            <span className="carga-orbita carga-orbita-dos"><i /></span>
+            <span className="carga-orbita carga-orbita-tres"><i /></span>
+          </div>
+          <p>Cargando el multiverso...</p>
+        </section>
       ) : estadoCarga === 'error' ? (
         <section className="estado-productos" role="alert">
           <p>No se pudieron cargar los productos. Comprueba tu conexión e inténtalo de nuevo.</p>
           <button type="button" onClick={() => setIntentoCarga((intento) => intento + 1)}>
             Reintentar
           </button>
+        </section>
+      ) : categoriaCargando ? (
+        <section className="estado-carga" role="status" aria-live="polite">
+          <div className="carga-sistema" aria-hidden="true">
+            <span className="carga-sol" />
+            <span className="carga-orbita carga-orbita-uno"><i /></span>
+            <span className="carga-orbita carga-orbita-dos"><i /></span>
+            <span className="carga-orbita carga-orbita-tres"><i /></span>
+          </div>
+          <p>Buscando productos...</p>
         </section>
       ) : productoSeleccionado ? (
         <DetalleProducto producto={productoSeleccionado} />
@@ -149,7 +195,7 @@ function App() {
           categorias={categorias}
           productosDisponibles={productosDisponibles}
           categoriaSeleccionada={categoriaSeleccionada}
-          setCategoriaSeleccionada={setCategoriaSeleccionada}
+          seleccionarCategoria={seleccionarCategoriaCatalogo}
           abrirProducto={abrirProducto}
         />
       ) : (

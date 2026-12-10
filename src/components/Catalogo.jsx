@@ -5,7 +5,7 @@ function Catalogo({
   categorias,
   productosDisponibles,
   categoriaSeleccionada,
-  setCategoriaSeleccionada,
+  seleccionarCategoria,
   abrirProducto,
 }) {
   return (
@@ -16,7 +16,7 @@ function Catalogo({
           className={`filtro-categoria${categoriaSeleccionada === 'todos' ? ' activo' : ''}`}
           type="button"
           aria-pressed={categoriaSeleccionada === 'todos'}
-          onClick={() => setCategoriaSeleccionada('todos')}
+          onClick={() => seleccionarCategoria('todos')}
         >
           Todos
         </button>
@@ -26,7 +26,7 @@ function Catalogo({
             type="button"
             key={categoria.slug}
             aria-pressed={categoriaSeleccionada === categoria.slug}
-            onClick={() => setCategoriaSeleccionada(categoria.slug)}
+            onClick={() => seleccionarCategoria(categoria.slug)}
           >
             {categoria.nombre}
           </button>
